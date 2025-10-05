@@ -1,0 +1,3 @@
+<h1>Phonebook</h1>
+<form method="get"><input name="q" value="{{ query }}" placeholder="Search name or number"><button>Search</button></form>
+{% if contacts %}<ul>{% for c in contacts %}<li><strong>{{ c.name }}</strong> ({{ c.category.name }})<ul>{% for l in c.lines.all %}<li>{{ l.office }} {{ l.residence }} {{ l.note }}</li>{% endfor %}</ul></li>{% endfor %}</ul>{% elif query %}<p>No results</p>{% endif %}

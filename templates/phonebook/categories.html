@@ -1,0 +1,3 @@
+<h1>Categories</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Add</button></form>
+<ul>{% for c in items %}<li>{{ c.name }} ({{ c.type_number }}) <form method="post" action="{% url "category_delete" c.pk %}" style="display:inline">{% csrf_token %}<button>Delete</button></form></li>{% endfor %}</ul>

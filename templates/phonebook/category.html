@@ -1,0 +1,7 @@
+<h1>Category</h1>
+<form method="get">
+<select name="category">
+{% for cat in categories %}<option value="{{ cat.type_number }}" {% if cat.type_number|stringformat:"s" == selected %}selected{% endif %}>{{ cat.name }}</option>{% endfor %}
+</select><button>Filter</button>
+</form>
+{% if contacts %}<ul>{% for c in contacts %}<li>{{ c.name }}</li>{% endfor %}</ul>{% endif %}
