@@ -1,0 +1,6 @@
+<h1>Who is it?</h1>
+<form method="get">
+<input name="num" value="{{ number }}" placeholder="Number fragment">
+<button>Search</button>
+</form>
+{% if contacts %}<ul>{% for c in contacts %}<li>{{ c.name }}</li>{% endfor %}</ul>{% endif %}
